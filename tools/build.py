@@ -9,6 +9,7 @@ OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = "2026-12-13"
 EMAIL_CEO = "m.erez@sheco.co.il"
 EMAIL_LIRAN = "L.RAZ@sheco.co.il"
+PIC = '''<picture><source srcset="assets/shefa-chaim-logo.webp" type="image/webp"><img class="{cls}" src="assets/shefa-chaim-logo.png" width="600" height="231" alt="הלוגו של שפע חיים קיימות אנרגיה וסביבה בע״מ" loading="lazy" decoding="async"></picture>'''
 
 NAV = [
     ("index.html", "בית"),
@@ -72,7 +73,7 @@ def page(fname, title, desc, body, crumbs=True):
 <div>
 <div class="foot-brand">{LOGO}<b>קבוצת שחפים</b></div>
 <p>ייזום, תכנון וביצוע של מגה־פרויקטים להטמנת קווי מתח עליון וליצירת חיים איכותיים במרחב העירוני.</p>
-<p>שפע חיים קיימות אנרגיה וסביבה בע״מ</p>
+<div class="foot-entity">{PIC.format(cls="entity-logo")}<p>קבוצת שחפים פועלת במסגרת שפע חיים קיימות אנרגיה וסביבה בע״מ</p></div>
 </div>
 <div><h2>ניווט</h2><ul>{"".join(f'<li><a href="{f}">{t}</a></li>' for f, t in NAV[:4])}</ul></div>
 <div><h2>עוד באתר</h2><ul>{"".join(f'<li><a href="{f}">{t}</a></li>' for f, t in NAV[4:])}</ul></div>
@@ -300,7 +301,7 @@ mgmt = phero("ההנהלה", "ניסיון בהובלת רשויות מקומי�
 </article>
 </div></section>
 <section class="alt"><div class="wrap">
-<div class="sec-head"><h2>על הקבוצה</h2><p>קבוצת שחפים היא המותג שתחתיו פועלת שפע חיים קיימות אנרגיה וסביבה בע״מ, החברה שיוזמת ומובילה את מיזם הטמנת קווי המתח לאורך איילון דרום.</p></div>
+<div class="about-entity"><div class="sec-head"><h2>על הקבוצה</h2><p>קבוצת שחפים היא המותג שתחתיו פועלת שפע חיים קיימות אנרגיה וסביבה בע״מ, החברה שיוזמת ומובילה את מיזם הטמנת קווי המתח לאורך איילון דרום.</p></div><div class="logo-plate">{PIC.format(cls="entity-logo")}</div></div>
 <div class="sec-head"><h2>ממשל תאגידי</h2><p>הדירקטוריון מחבר בין ניסיון בתשתיות לאומיות, בממשלה ובשלטון המקומי. ההרכב המלא יפורסם בהמשך, לאחר השלמת בדיקת ניגודי העניינים.</p></div>
 </div></section>
 {CTA}'''
