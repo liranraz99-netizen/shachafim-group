@@ -4,7 +4,10 @@ import os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svg import LOGO, HERO, SECTION, CORRIDOR, icon
 
-BASE = os.environ.get("SITE_BASE", "https://liranraz99-netizen.github.io/shachafim-group/")
+BASE = os.environ.get("SITE_BASE", "https://sheco.co.il/")
+# Pre-launch: keep search engines out. Set NOINDEX=0 to allow indexing.
+NOINDEX = os.environ.get("NOINDEX", "1") != "0"
+ROBOTS_META = '<meta name="robots" content="noindex, nofollow, noarchive">\n' if NOINDEX else ""
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = "2026-12-13"
 EMAIL_CEO = "m.erez@sheco.co.il"
@@ -39,7 +42,7 @@ def page(fname, title, desc, body, crumbs=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>{full_title}</title>
+{ROBOTS_META}<title>{full_title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website">
@@ -424,7 +427,8 @@ pages = [f for f, _ in NAV] + ["accessibility.html", "privacy.html"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f'  <url><loc>{BASE}{"" if p == "index.html" else p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
-open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
+robots = "User-agent: *\nDisallow: /\n" if NOINDEX else f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
+open(os.path.join(OUT, "robots.txt"), "w").write(robots)
 fav = LOGO.replace('fill="currentColor" aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg" fill="#0e2747"')
 open(os.path.join(OUT, "assets/favicon.svg"), "w").write(fav)
 open(os.path.join(OUT, ".nojekyll"), "w").write("")

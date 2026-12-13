@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://liranraz99-netizen.github.io/shachafim-group/sitemap.xml
+Disallow: /
