@@ -13,7 +13,7 @@ python3 tools/build.py
 הכתובת הבסיסית (canonical, sitemap, robots) מוגדרת במשתנה `BASE`, או בשורת הפקודה:
 
 ```
-SITE_BASE="https://sheco.co.il/" python3 tools/build.py
+SITE_BASE="https://shachafim.group/" python3 tools/build.py
 ```
 
 אחר כך מוסיפים קובץ `CNAME` עם הדומיין ומגדירים אותו ב־Settings › Pages. אותו הדבר אם מחברים את sheco.co.il.

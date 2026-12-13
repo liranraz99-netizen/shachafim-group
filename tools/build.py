@@ -4,7 +4,7 @@ import os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svg import LOGO, HERO, SECTION, CORRIDOR, icon
 
-BASE = os.environ.get("SITE_BASE", "https://sheco.co.il/")
+BASE = os.environ.get("SITE_BASE", "https://shachafim.group/")
 # Pre-launch: keep search engines out. Set NOINDEX=0 to allow indexing.
 NOINDEX = os.environ.get("NOINDEX", "1") != "0"
 ROBOTS_META = '<meta name="robots" content="noindex, nofollow, noarchive">\n' if NOINDEX else ""
