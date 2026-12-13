@@ -59,7 +59,7 @@ def page(fname, title, desc, body, crumbs=True):
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
 <header class="site-header">
 <div class="wrap header-in">
-<a class="brand" href="index.html" aria-label="קבוצת שחפים, לעמוד הבית">{LOGO}<span><span class="brand-name">קבוצת שחפים</span><span class="brand-tag">שפע חיים • פיתוח ויזמות מתחדשת</span></span></a>
+<a class="brand" href="index.html">{LOGO}<span><span class="brand-name">קבוצת שחפים</span><span class="brand-tag">שפע חיים • פיתוח ויזמות מתחדשת</span></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">תפריט</button>
 <nav id="main-nav" class="main-nav" aria-label="ניווט ראשי"><ul>
 {nav}
